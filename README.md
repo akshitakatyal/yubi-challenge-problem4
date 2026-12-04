@@ -8,16 +8,23 @@ Deterministic runtime auditing and invariant verification schemas for voice AI a
 yubi-challenge-problem4/
 ├── pyproject.toml
 ├── Dockerfile
+├── Makefile
 ├── README.md
-└── src/
-    ├── __init__.py
-    ├── models.py
-    ├── invariants.py
-    ├── semantic_auditor.py
-    ├── generator.py
-    ├── pipeline.py
-    ├── benchmark.py
-    └── cli.py
+├── SUBMISSION.md
+├── src/
+│   ├── __init__.py
+│   ├── models.py
+│   ├── invariants.py
+│   ├── semantic_auditor.py
+│   ├── generator.py
+│   ├── pipeline.py
+│   ├── benchmark.py
+│   └── cli.py
+└── tests/
+    ├── test_invariants.py
+    ├── test_adversarial.py
+    ├── test_pipeline.py
+    └── test_benchmarks.py
 ```
 
 ## Requirements & Pinned Dependencies
@@ -99,9 +106,14 @@ python -m src.cli audit --count 100 --workers 4
 python -m src.cli benchmark --counts 250 1000 --workers 1 4
 ```
 
-### Docker
+### Single-Command End-to-End Verification
+
+Runs the full `pytest` suite (`36` tests) followed by the sample 60-call audit and throughput/latency benchmark completely offline (no external API keys required; finishes in well under 3 minutes):
 
 ```bash
-docker build -t yubi-challenge-problem4 .
-docker run --rm yubi-challenge-problem4
+# Docker (pinned Python 3.11.18 + pinned dependencies)
+docker build -t yubi-p4 . && docker run --rm yubi-p4
+
+# Or locally via Makefile
+make run
 ```

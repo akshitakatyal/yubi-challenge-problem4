@@ -9,8 +9,9 @@ WORKDIR /app
 
 COPY pyproject.toml README.md ./
 COPY src/ ./src/
+COPY tests/ ./tests/
 
 RUN pip install --no-cache-dir setuptools==84.2.1 wheel==0.48.0 \
     && pip install --no-cache-dir --no-build-isolation ".[dev]"
 
-CMD ["python", "-m", "src.cli"]
+CMD ["sh", "-c", "pytest -v && python -m src.cli"]
