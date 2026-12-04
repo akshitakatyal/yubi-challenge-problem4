@@ -1,5 +1,6 @@
 pydantic==2.14.4
 numpy==2.4.1
+scikit-learn==1.9.1
 
 [dev]
 pytest==9.2.0

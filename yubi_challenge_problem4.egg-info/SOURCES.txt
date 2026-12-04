@@ -1,7 +1,9 @@
 README.md
 pyproject.toml
 src/__init__.py
+src/invariants.py
 src/models.py
+src/semantic_auditor.py
 yubi_challenge_problem4.egg-info/PKG-INFO
 yubi_challenge_problem4.egg-info/SOURCES.txt
 yubi_challenge_problem4.egg-info/dependency_links.txt

@@ -19,6 +19,7 @@ yubi-challenge-problem4/
 - Python `>=3.11` (containerized on `python:3.11.18-slim`)
 - `pydantic==2.14.4`
 - `numpy==2.4.1`
+- `scikit-learn==1.9.1`
 - `pytest==9.2.0` (dev/test extra)
 - Build backend: `setuptools==84.2.1`, `wheel==0.48.0`
 
