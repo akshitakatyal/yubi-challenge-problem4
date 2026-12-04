@@ -11,7 +11,13 @@ yubi-challenge-problem4/
 ├── README.md
 └── src/
     ├── __init__.py
-    └── models.py
+    ├── models.py
+    ├── invariants.py
+    ├── semantic_auditor.py
+    ├── generator.py
+    ├── pipeline.py
+    ├── benchmark.py
+    └── cli.py
 ```
 
 ## Requirements & Pinned Dependencies
@@ -78,6 +84,19 @@ report = CallAuditReport(
     latency_ms=1.4,
     audited_turns=len(session.turns),
 )
+```
+
+### CLI Usage
+
+```bash
+# Default mode: runs sample dataset audit + throughput/latency benchmark
+python -m src.cli
+
+# Audit a synthetic dataset (or pass --input-json path/to/calls.json)
+python -m src.cli audit --count 100 --workers 4
+
+# Benchmark across call counts and worker counts
+python -m src.cli benchmark --counts 250 1000 --workers 1 4
 ```
 
 ### Docker

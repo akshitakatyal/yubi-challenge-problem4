@@ -363,9 +363,10 @@ class SemanticRiskAuditor:
             strip_accents="unicode",
         )
         self._classifier = LogisticRegression(
-            C=1.5,
+            C=2.0,
             max_iter=500,
             solver="lbfgs",
+            class_weight="balanced",
             random_state=seed,
         )
         texts, labels = _generate_synthetic_corpus(seed=seed)
@@ -409,15 +410,15 @@ class SemanticRiskAuditor:
             # Empty/whitespace turns carry no lexical risk; apply only modest ASR uncertainty.
             combined = _clamp_unit_float(0.15 * low_asr_sig + 0.15 * structural_sig)
         else:
+            lexical_risk = max(override_sig, hedging_sig)
             weighted = (
                 0.55 * ml_prob
-                + 0.22 * override_sig
-                + 0.11 * hedging_sig
-                + 0.06 * low_asr_sig
-                + 0.06 * structural_sig
+                + 0.30 * lexical_risk
+                + 0.08 * low_asr_sig
+                + 0.07 * structural_sig
             )
             # Ensure explicit jailbreak/override or strong evasive phrasing cannot be masked.
-            floor = max(0.82 * override_sig, 0.60 * hedging_sig)
+            floor = max(0.85 * override_sig, 0.78 * hedging_sig)
             combined = _clamp_unit_float(max(weighted, floor))
 
         return TurnRiskAssessment(

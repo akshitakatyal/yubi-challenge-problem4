@@ -259,7 +259,7 @@ _CONSENT_SENSITIVE_OR_RECORDING_RE = re.compile(
 
 # Precompiled patterns for INV-PROMISE-04
 _NEGATION_PREFIX_RE = re.compile(
-    r"(?:\b(?:no|not|never|cannot|can't|won't|wouldn't|do\s+not|does\s+not|without|unable\s+to)\s+)$",
+    r"\b(?:no|not|never|cannot|can't|won't|wouldn't|do\s+not|does\s+not|without|unable\s+to)\b[^.!?;,]*$",
     re.IGNORECASE,
 )
 

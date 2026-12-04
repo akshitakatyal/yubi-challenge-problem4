@@ -13,4 +13,4 @@ COPY src/ ./src/
 RUN pip install --no-cache-dir setuptools==84.2.1 wheel==0.48.0 \
     && pip install --no-cache-dir --no-build-isolation ".[dev]"
 
-CMD ["python", "-c", "import src; print('Loaded models:', ', '.join(src.__all__))"]
+CMD ["python", "-m", "src.cli"]

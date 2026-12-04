@@ -19,6 +19,9 @@ dev = [
     "pytest==9.2.0",
 ]
 
+[project.scripts]
+voice-audit = "src.cli:main"
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["src*"]
